@@ -1,0 +1,438 @@
+export const CATEGORIES = [
+  'All',
+  'Audio & Tech',
+  'Desk & Studio',
+  'Home & Ceramics',
+  'Carry & Timepieces',
+];
+
+export const PROMO_CODES = {
+  NORD15: {
+    code: 'NORD15',
+    type: 'percent',
+    value: 15,
+    minSubtotal: 0,
+    label: '15% off your entire order',
+  },
+  STUDIO25: {
+    code: 'STUDIO25',
+    type: 'fixed',
+    value: 25,
+    minSubtotal: 150,
+    label: '$25 off orders $150+',
+  },
+  FREESHIP: {
+    code: 'FREESHIP',
+    type: 'shipping',
+    value: 0,
+    minSubtotal: 0,
+    label: 'Complimentary standard shipping',
+  },
+};
+
+export const SHIPPING_METHODS = [
+  {
+    id: 'standard',
+    name: 'Standard Ground',
+    eta: '4–6 business days',
+    price: 12,
+    freeThreshold: 200,
+  },
+  {
+    id: 'express',
+    name: 'Express Air Courier',
+    eta: '2 business days',
+    price: 24,
+    freeThreshold: null,
+  },
+  {
+    id: 'priority',
+    name: 'Next-Day Studio Dispatch',
+    eta: '1 business day',
+    price: 38,
+    freeThreshold: null,
+  },
+];
+
+export const GLOBAL_ADDONS = [
+  {
+    id: 'gift-wrap',
+    name: 'Linen Gift Wrap & Wax Seal',
+    description: 'Japanese rice paper, woven linen ribbon, and custom card',
+    price: 12,
+  },
+  {
+    id: 'care-plan',
+    name: 'Atelier 3-Year Protection',
+    description: 'Accidental damage coverage and priority replacement',
+    price: 29,
+  },
+];
+
+export const PRODUCTS = [
+  {
+    id: 'klang-01-headphones',
+    sku: 'AN-AUD-001',
+    name: 'Klang 01 Reference Headphones',
+    subtitle: 'Planar magnetic wireless studio headphones',
+    category: 'Audio & Tech',
+    basePrice: 340,
+    compareAtPrice: 390,
+    rating: 4.9,
+    reviewCount: 148,
+    badge: 'Bestseller',
+    inStock: true,
+    stockCount: 14,
+    image: '/images/headphones.jpg',
+    featured: true,
+    description:
+      'Engineered for critical studio listening and quiet architectural focus. Milled anodized aluminum yokes pair with memory-foam lambskin ear cushions and a 45-hour lossless USB-C & Bluetooth 5.4 architecture.',
+    specs: [
+      { label: 'Driver', value: '50mm Planar Magnetic' },
+      { label: 'Battery Life', value: '45 hrs (ANC active)' },
+      { label: 'Weight', value: '295 g' },
+      { label: 'Connectivity', value: 'USB-C Lossless / BT 5.4' },
+    ],
+    colors: [
+      { id: 'obsidian', name: 'Obsidian Matte', hex: '#1F1F1D' },
+      { id: 'titanium', name: 'Raw Titanium', hex: '#A5A39D' },
+      { id: 'sandstone', name: 'Warm Sandstone', hex: '#CFC6B8' },
+    ],
+    editions: [
+      { id: 'standard', name: 'Standard Edition', priceDelta: 0, detail: 'Hardshell travel case included' },
+      { id: 'studio-dac', name: 'Studio DAC Bundle', priceDelta: 65, detail: 'Includes braided OFC cable & USB-C DAC' },
+    ],
+    productAddons: [
+      { id: 'engraving', name: 'Monogram Laser Etching', price: 18 },
+      { id: 'spare-pads', name: 'Extra Merino Wool Ear Pads', price: 34 },
+    ],
+  },
+  {
+    id: 'monolith-b2-speaker',
+    sku: 'AN-AUD-002',
+    name: 'Monolith B2 Acoustic Speaker',
+    subtitle: '360° brushed aluminum room & desk speaker',
+    category: 'Audio & Tech',
+    basePrice: 280,
+    compareAtPrice: null,
+    rating: 4.8,
+    reviewCount: 92,
+    badge: 'Studio Pick',
+    inStock: true,
+    stockCount: 9,
+    image: '/images/speaker.jpg',
+    featured: true,
+    description:
+      'Turned from a single seamless cylinder of bead-blasted aluminum, the Monolith B2 delivers room-filling omnidirectional sound with adaptive room acoustics and tactile top-dial volume damping.',
+    specs: [
+      { label: 'Output', value: '60W Class-D Bi-Amp' },
+      { label: 'Frequency', value: '42 Hz – 22 kHz' },
+      { label: 'Enclosure', value: 'CNC 6061 Aluminum' },
+      { label: 'Pairing', value: 'AirPlay 2 / Stereo Link' },
+    ],
+    colors: [
+      { id: 'silver', name: 'Anodized Silver', hex: '#C8C7C2' },
+      { id: 'graphite', name: 'Graphite Slate', hex: '#3D3E40' },
+    ],
+    editions: [
+      { id: 'single', name: 'Single Unit', priceDelta: 0, detail: 'Mono / 360° spatial dispersion' },
+      { id: 'stereo-pair', name: 'Matched Stereo Pair', priceDelta: 240, detail: 'Two calibrated units (save $40)' },
+    ],
+    productAddons: [
+      { id: 'wall-mount', name: 'Machined Steel Wall Bracket', price: 42 },
+    ],
+  },
+  {
+    id: 'tactile-75-keyboard',
+    sku: 'AN-DSK-003',
+    name: 'Tactile 75 Mechanical Keyboard',
+    subtitle: 'Gasket-mounted CNC aluminum wireless board',
+    category: 'Desk & Studio',
+    basePrice: 215,
+    compareAtPrice: 245,
+    rating: 4.9,
+    reviewCount: 214,
+    badge: 'Bestseller',
+    inStock: true,
+    stockCount: 19,
+    image: '/images/keyboard.jpg',
+    featured: true,
+    description:
+      'Precision-milled 75% mechanical keyboard featuring tri-mode connectivity, hot-swappable lubricated switches, PBT dye-sublimated Nordic keycaps, and a solid brass internal weight for acoustic clarity.',
+    specs: [
+      { label: 'Layout', value: '75% Compact (84 Keys)' },
+      { label: 'Chassis', value: 'CNC Aluminum + Brass' },
+      { label: 'Keycaps', value: 'Double-shot PBT' },
+      { label: 'Firmware', value: 'QMK / VIA Programmable' },
+    ],
+    colors: [
+      { id: 'slate-cream', name: 'Slate & Oat Cream', hex: '#4B4E53' },
+      { id: 'chalk-terracotta', name: 'Chalk & Terracotta', hex: '#E4DFD3' },
+    ],
+    editions: [
+      { id: 'linear', name: 'Nord Linear 45g', priceDelta: 0, detail: 'Factory lubed silent linear switches' },
+      { id: 'tactile', name: 'Atelier Tactile 55g', priceDelta: 15, detail: 'Crisp tactile bump switches' },
+      { id: 'brass-kit', name: 'Artisan Brass Esc + Coiled Cable', priceDelta: 48, detail: 'Includes tactile switches + brass cap' },
+    ],
+    productAddons: [
+      { id: 'wrist-rest', name: 'Solid Walnut Wrist Rest', price: 36 },
+      { id: 'carrying-sleeve', name: 'Merino Felt Travel Sleeve', price: 24 },
+    ],
+  },
+  {
+    id: 'cantilever-04-lamp',
+    sku: 'AN-DSK-004',
+    name: 'Cantilever 04 Task Lamp',
+    subtitle: 'Counterbalanced architectural LED studio light',
+    category: 'Desk & Studio',
+    basePrice: 260,
+    compareAtPrice: null,
+    rating: 4.7,
+    reviewCount: 64,
+    badge: 'New',
+    inStock: true,
+    stockCount: 7,
+    image: '/images/lamp.jpg',
+    featured: true,
+    description:
+      'Designed around a frictionless brass counterweight hinge, the Cantilever 04 glides into position with one finger and casts high-CRI (97+) flicker-free warm-to-daylight illumination across your desk.',
+    specs: [
+      { label: 'Color Accuracy', value: 'CRI 97+ (2700K–5000K)' },
+      { label: 'Luminance', value: '950 Lumens Stepless' },
+      { label: 'Materials', value: 'Powdered Steel & Brass' },
+      { label: 'Reach', value: '62 cm Articulated Arm' },
+    ],
+    colors: [
+      { id: 'matte-black', name: 'Matte Black / Brass', hex: '#232322' },
+      { id: 'warm-putty', name: 'Warm Putty / Brushed Steel', hex: '#D6D0C4' },
+    ],
+    editions: [
+      { id: 'weighted-base', name: 'Weighted Table Base', priceDelta: 0, detail: 'Cast iron felt-lined pedestal' },
+      { id: 'desk-clamp', name: 'Edge Clamp + Base Combo', priceDelta: 30, detail: 'Includes machined C-clamp mount' },
+    ],
+    productAddons: [
+      { id: 'wireless-dimmer', name: 'Rotary Wireless Puck Dimmer', price: 45 },
+    ],
+  },
+  {
+    id: 'kyoto-pour-over-carafe',
+    sku: 'AN-HOM-005',
+    name: 'Sora Stoneware Pour-Over Set',
+    subtitle: 'Wheel-thrown speckled clay dripper & carafe',
+    category: 'Home & Ceramics',
+    basePrice: 88,
+    compareAtPrice: null,
+    rating: 4.9,
+    reviewCount: 173,
+    badge: 'Bestseller',
+    inStock: true,
+    stockCount: 26,
+    image: '/images/carafe.jpg',
+    featured: false,
+    description:
+      'Individually thrown from iron-rich Japanese stoneware clay and finished in a satin matte oat glaze. Spiral internal ribs maintain ideal extraction flow for 1 to 4 cups of morning filter coffee.',
+    specs: [
+      { label: 'Capacity', value: '600 ml Carafe' },
+      { label: 'Filter Size', value: 'Standard 02 Cone' },
+      { label: 'Material', value: 'High-fired Stoneware' },
+      { label: 'Care', value: 'Dishwasher safe' },
+    ],
+    colors: [
+      { id: 'speckled-oat', name: 'Speckled Oat', hex: '#E5DDD0' },
+      { id: 'kiln-charcoal', name: 'Kiln Charcoal', hex: '#3B3936' },
+      { id: 'raw-terracotta', name: 'Raw Terracotta', hex: '#B96B4B' },
+    ],
+    editions: [
+      { id: 'carafe-dripper', name: 'Dripper + Carafe (2 pc)', priceDelta: 0, detail: 'Includes 40 bleached paper filters' },
+      { id: 'full-ritual', name: 'Full Ritual Set (+2 Cups)', priceDelta: 42, detail: 'Adds two matching tasting tumblers' },
+    ],
+    productAddons: [
+      { id: 'filter-pack', name: '100x Unbleached Hemp Filters', price: 14 },
+    ],
+  },
+  {
+    id: 'atelier-valet-tray',
+    sku: 'AN-DSK-006',
+    name: 'Modular Walnut Desk Valet',
+    subtitle: 'CNC-carved American walnut & brass tray',
+    category: 'Desk & Studio',
+    basePrice: 95,
+    compareAtPrice: 115,
+    rating: 4.8,
+    reviewCount: 81,
+    badge: null,
+    inStock: true,
+    stockCount: 15,
+    image: '/images/tray.jpg',
+    featured: false,
+    description:
+      'Hand-rubbed with botanical tung oil to preserve the open grain of FSC-certified American black walnut. Magnetic brushed brass dividers organize pens, keycards, earbuds, and everyday carry.',
+    specs: [
+      { label: 'Dimensions', value: '28 × 16 × 2.4 cm' },
+      { label: 'Timber', value: 'FSC American Walnut' },
+      { label: 'Inlays', value: 'Solid Unlacquered Brass' },
+      { label: 'Base', value: 'Portuguese Cork Pad' },
+    ],
+    colors: [
+      { id: 'walnut', name: 'American Walnut', hex: '#5D402C' },
+      { id: 'smoked-oak', name: 'Smoked European Oak', hex: '#8A735C' },
+    ],
+    editions: [
+      { id: 'standard-tray', name: 'Standard Valet Tray', priceDelta: 0, detail: 'Single modular tray + brass bar' },
+      { id: 'qi2-edition', name: 'Integrated Qi2 Wireless Pad', priceDelta: 55, detail: 'Built-in 15W MagSafe charging bay' },
+    ],
+    productAddons: [
+      { id: 'engraving', name: 'Custom Underside Brass Plate', price: 18 },
+    ],
+  },
+  {
+    id: 'forma-commuter-pack',
+    sku: 'AN-CRY-007',
+    name: 'Forma 22L Studio Daypack',
+    subtitle: 'Weatherproof waxed canvas & leather backpack',
+    category: 'Carry & Timepieces',
+    basePrice: 245,
+    compareAtPrice: null,
+    rating: 4.8,
+    reviewCount: 119,
+    badge: 'Studio Pick',
+    inStock: true,
+    stockCount: 11,
+    image: '/images/backpack.jpg',
+    featured: true,
+    description:
+      'Built to transition effortlessly from architectural studio to weekend transit. Cut from 18oz Scottish dry-waxed cotton canvas with AquaGuard zippers and a suspended 16-inch laptop vault.',
+    specs: [
+      { label: 'Volume', value: '22 Liters' },
+      { label: 'Laptop Fit', value: 'Up to 16" MacBook Pro' },
+      { label: 'Shell', value: '18oz Halley Stevensons Canvas' },
+      { label: 'Hardware', value: 'Matte Anodized Aluminum' },
+    ],
+    colors: [
+      { id: 'charcoal', name: 'Charcoal Canvas', hex: '#343638' },
+      { id: 'olive-moss', name: 'Nordic Olive', hex: '#585E4B' },
+      { id: 'sand', name: 'Desert Stone', hex: '#BEB4A2' },
+    ],
+    editions: [
+      { id: '22l', name: '22L Compact Daypack', priceDelta: 0, detail: 'Ideal for daily studio commute' },
+      { id: '28l', name: '28L Weekender Expansion', priceDelta: 35, detail: 'Clamshell overnight compartment' },
+    ],
+    productAddons: [
+      { id: 'tech-pouch', name: 'Matching Waxed Cable Pouch', price: 32 },
+    ],
+  },
+  {
+    id: 'kronos-titanium-watch',
+    sku: 'AN-CRY-008',
+    name: 'Kronos Ti-38 Field Watch',
+    subtitle: 'Grade-5 titanium Bauhaus automatic timepiece',
+    category: 'Carry & Timepieces',
+    basePrice: 480,
+    compareAtPrice: 540,
+    rating: 4.9,
+    reviewCount: 57,
+    badge: 'Limited',
+    inStock: true,
+    stockCount: 4,
+    image: '/images/watch.jpg',
+    featured: true,
+    description:
+      'Featherlight Grade-5 brushed titanium housing a regulated Japanese Miyota 9039 no-date automatic movement beneath domed sapphire crystal with five layers of anti-reflective coating.',
+    specs: [
+      { label: 'Case', value: '38mm Grade-5 Titanium' },
+      { label: 'Movement', value: 'Automatic (42h reserve)' },
+      { label: 'Water Resistance', value: '100 Meters / 10 ATM' },
+      { label: 'Crystal', value: 'Domed Sapphire (AR)' },
+    ],
+    colors: [
+      { id: 'cream-tan', name: 'Cream Dial / Saddle Tan', hex: '#C69261' },
+      { id: 'slate-black', name: 'Slate Dial / Espresso', hex: '#3D3733' },
+    ],
+    editions: [
+      { id: 'leather-strap', name: 'Vegetable-Tanned Strap', priceDelta: 0, detail: 'Quick-release Italian bridle leather' },
+      { id: 'ti-bracelet', name: 'Full Titanium Link Bracelet', priceDelta: 95, detail: 'Includes leather strap + titanium bracelet' },
+    ],
+    productAddons: [
+      { id: 'watch-roll', name: 'Single-Slot Suede Travel Roll', price: 38 },
+    ],
+  },
+  {
+    id: 'terra-insulated-tumbler',
+    sku: 'AN-HOM-009',
+    name: 'Terra Ceramic-Lined Tumbler',
+    subtitle: 'Double-wall stainless flask with matte glaze interior',
+    category: 'Home & Ceramics',
+    basePrice: 44,
+    compareAtPrice: null,
+    rating: 4.7,
+    reviewCount: 205,
+    badge: null,
+    inStock: true,
+    stockCount: 38,
+    image: '/images/tumbler.jpg',
+    featured: false,
+    description:
+      'True ceramic flavor without metallic aftertaste. Vacuum-insulated 18/8 steel interior coated in ultra-thin inert ceramic keeps espresso hot for 8 hours or cold brew chilled for 16.',
+    specs: [
+      { label: 'Capacity', value: '355 ml (12 oz)' },
+      { label: 'Interior', value: 'Kiln-cured True Ceramic' },
+      { label: 'Retention', value: '8h Hot / 16h Iced' },
+      { label: 'Lid', value: 'Leak-proof Sip Valve' },
+    ],
+    colors: [
+      { id: 'terracotta', name: 'Fired Terracotta', hex: '#B96B4B' },
+      { id: 'oat', name: 'Matte Oat', hex: '#DED8CE' },
+      { id: 'slate', name: 'Deep Slate', hex: '#323639' },
+    ],
+    editions: [
+      { id: 'single-12oz', name: '12 oz Studio Tumbler', priceDelta: 0, detail: 'Fits standard cupholders & brewers' },
+      { id: 'duo-pack', name: 'Studio Pair (2 × 12 oz)', priceDelta: 36, detail: 'Save $8 on a matched duo' },
+    ],
+    productAddons: [
+      { id: 'engraving', name: 'Laser Name Engraving', price: 14 },
+    ],
+  },
+  {
+    id: 'arc-aluminum-laptop-stand',
+    sku: 'AN-DSK-010',
+    name: 'Arc Elevated Laptop Riser',
+    subtitle: 'Single-bend anodized aluminum ergonomic stand',
+    category: 'Desk & Studio',
+    basePrice: 110,
+    compareAtPrice: 130,
+    rating: 4.8,
+    reviewCount: 131,
+    badge: 'New',
+    inStock: true,
+    stockCount: 22,
+    image: '/images/stand.jpg',
+    featured: false,
+    description:
+      'Formed from 5mm thick architectural aluminum with inlaid natural wool felt contact strips and a pass-through cable routing port to keep your primary workstation clean and posture-aligned.',
+    specs: [
+      { label: 'Elevation', value: '14.5 cm Eye-Level Lift' },
+      { label: 'Material', value: '5mm Bead-Blasted Aluminum' },
+      { label: 'Compatibility', value: '13" to 17" Laptops' },
+      { label: 'Padding', value: '3mm Merino Wool Felt' },
+    ],
+    colors: [
+      { id: 'silver', name: 'Natural Anodized', hex: '#CFCFC9' },
+      { id: 'space-black', name: 'Anodized Charcoal', hex: '#2B2C2E' },
+    ],
+    editions: [
+      { id: 'riser-only', name: 'Standalone Riser', priceDelta: 0, detail: 'Includes wool felt pads' },
+      { id: 'dock-bundle', name: 'Riser + 7-in-1 Thunderbolt Hub', priceDelta: 85, detail: 'Concealed underside USB-C hub mount' },
+    ],
+    productAddons: [
+      { id: 'braided-cable', name: '2m 240W Braided USB-C Cable', price: 22 },
+    ],
+  },
+];
+
+export const formatCurrency = (amount) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(amount);

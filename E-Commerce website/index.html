@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER NORD — Curated Objects & Studio Goods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML =
+          '<div style="max-width:560px;margin:64px auto;padding:28px;font-family:system-ui,sans-serif;background:#fff;border:1px solid #ddd;border-radius:14px;line-height:1.6;">' +
+          '<h2 style="margin-top:0;">Run with Local Server (Vite / React)</h2>' +
+          '<p>This React app cannot run directly via <code>file://</code>. To open the website:</p>' +
+          '<ol><li>Double-click <strong>OPEN-WEBSITE.bat</strong> in the project folder, OR</li>' +
+          '<li>Run <code>npm run dev</code> in terminal and open <strong>http://localhost:5173</strong></li></ol>' +
+          '</div>';
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

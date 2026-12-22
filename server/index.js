@@ -402,13 +402,15 @@ export function createApp(db = createDatabase()) {
     }
   });
 
-  // Serve production frontend build if it exists
-  const distDir = path.join(__dirname, '..', 'dist');
-  if (fs.existsSync(distDir)) {
-    app.use(express.static(distDir));
-    app.get(/^(?!\/api).*/, (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+  // Serve production frontend build locally (Vercel serves static files via CDN)
+  if (!process.env.VERCEL) {
+    const distDir = path.join(__dirname, '..', 'dist');
+    if (fs.existsSync(distDir)) {
+      app.use(express.static(distDir));
+      app.get(/^(?!\/api).*/, (_req, res) => {
+        res.sendFile(path.join(distDir, 'index.html'));
+      });
+    }
   }
 
   return app;

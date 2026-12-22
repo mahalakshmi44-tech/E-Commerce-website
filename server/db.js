@@ -14,7 +14,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const DEFAULT_DB_PATH =
-  process.env.DB_PATH || path.join(__dirname, 'data', 'ecommerce.db');
+  process.env.DB_PATH ||
+  (process.env.VERCEL
+    ? path.join('/tmp', 'ecommerce.db')
+    : path.join(__dirname, 'data', 'ecommerce.db'));
 
 export function createDatabase(dbPath = DEFAULT_DB_PATH) {
   if (dbPath !== ':memory:') {

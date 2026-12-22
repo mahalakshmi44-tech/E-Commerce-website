@@ -39,7 +39,18 @@ export function ProductCard({
         className="product-media"
         onClick={() => onOpenDetail(product, selectedColorId, selectedEditionId)}
       >
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img
+          src={product.image}
+          alt={product.name}
+          decoding="async"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.dataset.retried) {
+              img.dataset.retried = '1';
+              img.src = `${product.image}?retry=1`;
+            }
+          }}
+        />
         {product.badge && (
           <span
             className={`product-badge ${product.badge === 'Limited' ? 'limited' : ''}`}

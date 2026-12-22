@@ -1,10 +1,54 @@
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, vi, afterEach } from 'vitest';
 import { render, screen, within, fireEvent } from '@testing-library/react';
+import { PRODUCTS } from '../data/products';
 import App from '../App';
 
 describe('Atelier Nord E-Commerce Storefront', () => {
   beforeEach(() => {
     localStorage.clear();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url, options = {}) => {
+        if (String(url).startsWith('/api/products')) {
+          return { ok: true, json: async () => ({ products: PRODUCTS }) };
+        }
+        if (String(url) === '/api/wishlist') {
+          return { ok: true, json: async () => ({ wishlist: [] }) };
+        }
+        if (String(url) === '/api/orders' && options.method === 'POST') {
+          const body = JSON.parse(options.body);
+          return {
+            ok: true,
+            status: 201,
+            json: async () => ({
+              order: {
+                orderNumber: 'AN-123456',
+                placedAt: new Date().toISOString(),
+                customerName: body.customer.fullName,
+                customerEmail: body.customer.email,
+                shippingAddress: `${body.customer.address}, ${body.customer.city} ${body.customer.postalCode}`,
+                shippingMethod: { id: 'standard', name: 'Standard Ground', eta: '4–6 business days' },
+                items: [
+                  {
+                    itemKey: 'kyoto-pour-over-carafe__speckled-oat__carafe-dripper__',
+                    name: 'Sora Stoneware Pour-Over Set',
+                    edition: { name: 'Dripper + Carafe (2 pc)' },
+                    unitPrice: 88,
+                    quantity: 2,
+                  },
+                ],
+                totals: { grandTotal: 188.45 },
+              },
+            }),
+          };
+        }
+        return { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+      })
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('filters catalog by category and search query', () => {

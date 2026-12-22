@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ShoppingBag } from 'lucide-react';
 import { PRODUCTS, formatCurrency } from './data/products';
+import { fetchProducts, fetchWishlist, toggleWishlistApi } from './api/client';
 import { CartProvider, useCart } from './context/CartContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -15,6 +16,7 @@ import { Footer } from './components/Footer';
 function Storefront() {
   const { totals, openCart } = useCart();
 
+  const [products, setProducts] = useState(PRODUCTS);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [maxPrice, setMaxPrice] = useState(600);
@@ -26,24 +28,56 @@ function Storefront() {
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
 
+  const loadProducts = useCallback(async () => {
+    try {
+      const data = await fetchProducts();
+      if (Array.isArray(data.products) && data.products.length > 0) {
+        setProducts(data.products);
+      }
+    } catch {
+      // Keep local fallback catalog when API server is offline
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProducts();
+    fetchWishlist()
+      .then((data) => {
+        if (Array.isArray(data.wishlist)) {
+          setWishlist(data.wishlist);
+        }
+      })
+      .catch(() => {
+        // Ignore when API server is offline
+      });
+  }, [loadProducts]);
+
   const showToast = (message) => {
     setToast(message);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToast(null), 2800);
   };
 
-  const toggleWishlist = (productId) => {
+  const toggleWishlist = async (productId) => {
     setWishlist((prev) =>
       prev.includes(productId)
         ? prev.filter((id) => id !== productId)
         : [...prev, productId]
     );
+    try {
+      const data = await toggleWishlistApi(productId);
+      if (Array.isArray(data.wishlist)) {
+        setWishlist(data.wishlist);
+      }
+    } catch {
+      // Keep optimistic wishlist state when API server is offline
+    }
   };
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    const list = PRODUCTS.filter((product) => {
+    const list = products.filter((product) => {
       if (activeCategory !== 'All' && product.category !== activeCategory) {
         return false;
       }
@@ -66,7 +100,7 @@ function Storefront() {
       if (sortBy === 'rating') return b.rating - a.rating;
       return Number(b.featured) - Number(a.featured);
     });
-  }, [activeCategory, searchQuery, maxPrice, sortBy, wishlist, showWishlistOnly]);
+  }, [products, activeCategory, searchQuery, maxPrice, sortBy, wishlist, showWishlistOnly]);
 
   const hasActiveFilters =
     activeCategory !== 'All' ||
@@ -115,9 +149,9 @@ function Storefront() {
           }
           onInspectFeatured={() =>
             setDetailState({
-              product: PRODUCTS[0],
-              colorId: PRODUCTS[0].colors[0].id,
-              editionId: PRODUCTS[0].editions[0].id,
+              product: products[0],
+              colorId: products[0].colors[0].id,
+              editionId: products[0].editions[0].id,
             })
           }
         />
@@ -217,7 +251,7 @@ function Storefront() {
       )}
 
       <CartDrawer />
-      <CheckoutModal />
+      <CheckoutModal onOrderSuccess={loadProducts} />
 
       {toast && (
         <div className="toast-banner" role="status" aria-live="polite">

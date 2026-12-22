@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, CreditCard, Lock, Truck, X } from 'lucide-react';
 import { SHIPPING_METHODS, formatCurrency } from '../data/products';
+import { createOrderApi } from '../api/client';
 import { useCart } from '../context/CartContext';
 
 const INITIAL_FORM = {
@@ -14,10 +15,12 @@ const INITIAL_FORM = {
   cvc: '',
 };
 
-export function CheckoutModal() {
+export function CheckoutModal({ onOrderSuccess }) {
   const {
     items,
     totals,
+    promoCode,
+    globalAddons,
     shippingMethodId,
     setShippingMethod,
     isCheckoutOpen,
@@ -30,12 +33,14 @@ export function CheckoutModal() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
     if (isCheckoutOpen && !lastOrder) {
       setStep(1);
       setErrors({});
+      setSubmitError('');
     }
   }, [isCheckoutOpen, lastOrder]);
 
@@ -82,26 +87,49 @@ export function CheckoutModal() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
     if (!validateStep2()) return;
 
+    setSubmitError('');
     setIsProcessing(true);
-    setTimeout(() => {
-      const orderNumber = `AN-${Math.floor(100000 + Math.random() * 900000)}`;
-      completeOrder({
-        orderNumber,
-        placedAt: new Date().toLocaleString(),
-        customerName: form.fullName,
-        customerEmail: form.email,
-        shippingAddress: `${form.address}, ${form.city} ${form.postalCode}`,
-        shippingMethod: totals.selectedShipping,
-        items: [...items],
-        totals: { ...totals },
+    try {
+      const { order } = await createOrderApi({
+        customer: {
+          fullName: form.fullName,
+          email: form.email,
+          address: form.address,
+          city: form.city,
+          postalCode: form.postalCode,
+        },
+        payment: {
+          cardNumber: form.cardNumber,
+          expiry: form.expiry,
+          cvc: form.cvc,
+        },
+        shippingMethodId,
+        promoCode,
+        globalAddonIds: globalAddons,
+        items: items.map((item) => ({
+          productId: item.productId,
+          colorId: item.color.id,
+          editionId: item.edition.id,
+          addonIds: (item.addons || []).map((a) => a.id),
+          quantity: item.quantity,
+        })),
       });
-      setIsProcessing(false);
+
+      completeOrder(order);
+      onOrderSuccess?.();
       setForm(INITIAL_FORM);
-    }, 450);
+    } catch (err) {
+      setSubmitError(
+        err.message ||
+          'Unable to reach backend API server. Make sure the Express server is running (npm run dev).'
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -412,6 +440,21 @@ export function CheckoutModal() {
                         )}
                       </div>
                     </div>
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="field-error"
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: 8,
+                          background: 'rgba(180, 60, 50, 0.08)',
+                          marginBottom: 12,
+                        }}
+                      >
+                        {submitError}
+                      </div>
+                    )}
 
                     <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
                       <button
